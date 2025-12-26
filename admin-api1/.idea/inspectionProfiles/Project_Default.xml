@@ -1,0 +1,26 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="GoDfaErrorMayBeNotNil" enabled="true" level="WARNING" enabled_by_default="true">
+      <functions>
+        <function importPath="gorm.io/gorm" name="Open" />
+      </functions>
+      <methods>
+        <method importPath="gorm.io/gorm" receiver="*DB" name="DB" />
+      </methods>
+    </inspection_tool>
+    <inspection_tool class="GoUnhandledErrorResult" enabled="true" level="WARNING" enabled_by_default="true">
+      <functions>
+        <function importPath="math/rand" name="Read" />
+        <function importPath="fmt" name="Printf" />
+        <function importPath="fmt" name="Print" />
+        <function importPath="errors" name="New" />
+        <function importPath="fmt" name="Println" />
+        <function importPath="fmt" name="Errorf" />
+        <function importPath="errors" name="Join" />
+        <function importPath="errors" name="Unwrap" />
+        <function importPath="admin-api/pkg/jwt" name="GenerateToken" />
+      </functions>
+    </inspection_tool>
+  </profile>
+</component>

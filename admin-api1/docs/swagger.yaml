@@ -1,0 +1,588 @@
+definitions:
+  entity.DeleteSysPostDto:
+    properties:
+      ids:
+        items:
+          type: integer
+        type: array
+    type: object
+  entity.LoginDto:
+    properties:
+      idKey:
+        type: string
+      image:
+        maxLength: 6
+        minLength: 4
+        type: string
+      password:
+        type: string
+      username:
+        type: string
+    required:
+    - idKey
+    - image
+    - password
+    - username
+    type: object
+  entity.SysAdmin:
+    properties:
+      createTime:
+        type: string
+      deptId:
+        type: integer
+      email:
+        type: string
+      icon:
+        type: string
+      id:
+        type: integer
+      nickname:
+        type: string
+      note:
+        type: string
+      password:
+        type: string
+      phone:
+        type: string
+      postId:
+        type: integer
+      status:
+        type: integer
+      username:
+        type: string
+    type: object
+  entity.SysDept:
+    properties:
+      children:
+        items:
+          $ref: '#/definitions/entity.SysDept'
+        type: array
+      createTime:
+        $ref: '#/definitions/util.HTime'
+      deptName:
+        type: string
+      deptStatus:
+        type: integer
+      deptType:
+        type: integer
+      id:
+        type: integer
+      parentId:
+        type: integer
+    type: object
+  entity.SysDeptIdDto:
+    properties:
+      id:
+        type: integer
+    type: object
+  entity.SysPost:
+    properties:
+      createTime:
+        $ref: '#/definitions/util.HTime'
+      id:
+        type: integer
+      postCode:
+        type: string
+      postName:
+        type: string
+      remark:
+        type: string
+      status:
+        type: integer
+    type: object
+  entity.SysPostDto:
+    properties:
+      id:
+        type: integer
+    type: object
+  entity.SysPostPageResult:
+    properties:
+      list:
+        items:
+          $ref: '#/definitions/entity.SysPost'
+        type: array
+      pageNum:
+        type: integer
+      pageSize:
+        type: integer
+      total:
+        type: integer
+    type: object
+  entity.SysPostSelectDto:
+    properties:
+      id:
+        type: integer
+      postName:
+        type: string
+    type: object
+  entity.UpdateSysPostStatusDto:
+    properties:
+      id:
+        type: integer
+      status:
+        type: integer
+    required:
+    - id
+    - status
+    type: object
+  result.Result:
+    properties:
+      code:
+        type: integer
+      data: {}
+      msg:
+        type: string
+    type: object
+  util.HTime:
+    properties:
+      time.Time:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: 后台管理系统API接口文档
+  title: 通用后台管理系统
+  version: "1.0"
+paths:
+  /api/captcha:
+    get:
+      description: 验证码接口
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 验证码接口
+  /api/dept/add:
+    post:
+      consumes:
+      - application/json
+      description: 创建新的部门
+      parameters:
+      - description: 部门信息
+        in: body
+        name: dept
+        required: true
+        schema:
+          $ref: '#/definitions/entity.SysDept'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 创建部门
+      tags:
+      - 部门管理
+  /api/dept/admin:
+    get:
+      consumes:
+      - application/json
+      description: 根据部门id查询部门下的所有管理员
+      parameters:
+      - description: 部门id
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/entity.SysAdmin'
+            type: array
+      summary: 根据部门id查询部门下的所有管理员
+      tags:
+      - 部门管理
+  /api/dept/delete:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除部门
+      parameters:
+      - description: 部门ID
+        in: body
+        name: id
+        required: true
+        schema:
+          $ref: '#/definitions/entity.SysDeptIdDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 删除部门
+      tags:
+      - 部门管理
+  /api/dept/id:
+    get:
+      consumes:
+      - application/json
+      description: 根据ID查询部门信息
+      parameters:
+      - description: 部门ID
+        in: query
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 根据ID查询部门
+      tags:
+      - 部门管理
+  /api/dept/list:
+    get:
+      consumes:
+      - application/json
+      description: 根据部门名称和状态查询部门列表
+      parameters:
+      - description: 部门名称
+        in: query
+        name: deptName
+        type: string
+      - description: 部门状态 1:正常 2:停用
+        in: query
+        name: deptStatus
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 查询部门列表
+      tags:
+      - 部门管理
+  /api/dept/name:
+    get:
+      consumes:
+      - application/json
+      description: 根据名称查询部门信息
+      parameters:
+      - description: 部门名称
+        in: query
+        name: deptName
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 根据名称查询部门
+      tags:
+      - 部门管理
+  /api/dept/select:
+    get:
+      consumes:
+      - application/json
+      description: 获取所有正常状态的部门下拉列表
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 获取部门下拉列表
+      tags:
+      - 部门管理
+  /api/dept/update:
+    put:
+      consumes:
+      - application/json
+      description: 更新部门信息
+      parameters:
+      - description: 部门信息
+        in: body
+        name: dept
+        required: true
+        schema:
+          $ref: '#/definitions/entity.SysDept'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 成功
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 更新部门
+      tags:
+      - 部门管理
+  /api/login:
+    post:
+      description: 用户登录接口
+      parameters:
+      - description: data
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/entity.LoginDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 用户登录接口
+  /api/post:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除岗位
+      parameters:
+      - description: 岗位ID
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/entity.SysPostDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 删除岗位
+      tags:
+      - 岗位管理
+    post:
+      consumes:
+      - application/json
+      description: 新增岗位信息
+      parameters:
+      - description: 岗位信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/entity.SysPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 新增岗位
+      tags:
+      - 岗位管理
+    put:
+      consumes:
+      - application/json
+      description: 修改岗位信息
+      parameters:
+      - description: 岗位信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/entity.SysPost'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 修改岗位
+      tags:
+      - 岗位管理
+  /api/post/batch:
+    delete:
+      consumes:
+      - application/json
+      description: 批量删除岗位
+      parameters:
+      - description: 岗位ID列表
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/entity.DeleteSysPostDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 批量删除岗位
+      tags:
+      - 岗位管理
+  /api/post/code:
+    post:
+      consumes:
+      - application/json
+      description: 根据岗位编码查询岗位信息
+      parameters:
+      - description: 岗位编码
+        in: body
+        name: postCode
+        required: true
+        schema:
+          type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 根据岗位编码查询岗位
+      tags:
+      - 岗位管理
+  /api/post/id:
+    post:
+      consumes:
+      - application/json
+      description: 根据ID查询岗位信息
+      parameters:
+      - description: 岗位ID
+        in: body
+        name: id
+        required: true
+        schema:
+          type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 根据ID查询岗位
+      tags:
+      - 岗位管理
+  /api/post/list:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询岗位列表
+      parameters:
+      - description: 岗位编码
+        in: query
+        name: postCode
+        type: string
+      - description: 岗位名称
+        in: query
+        name: postName
+        type: string
+      - description: 岗位状态
+        in: query
+        name: postStatus
+        type: integer
+      - description: 页码
+        in: query
+        name: pageNum
+        type: integer
+      - description: 每页数量
+        in: query
+        name: pageSize
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Result'
+            - properties:
+                data:
+                  $ref: '#/definitions/entity.SysPostPageResult'
+              type: object
+      summary: 分页查询岗位列表
+      tags:
+      - 岗位管理
+  /api/post/name:
+    post:
+      consumes:
+      - application/json
+      description: 根据岗位名称查询岗位信息
+      parameters:
+      - description: 岗位名称
+        in: body
+        name: postName
+        required: true
+        schema:
+          type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 根据岗位名称查询岗位
+      tags:
+      - 岗位管理
+  /api/post/select:
+    get:
+      consumes:
+      - application/json
+      description: 获取岗位下拉列表
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/result.Result'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/entity.SysPostSelectDto'
+                  type: array
+              type: object
+      summary: 获取岗位下拉列表
+      tags:
+      - 岗位管理
+  /api/post/status:
+    put:
+      consumes:
+      - application/json
+      description: 修改岗位状态
+      parameters:
+      - description: 状态信息
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/entity.UpdateSysPostStatusDto'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/result.Result'
+      summary: 修改岗位状态
+      tags:
+      - 岗位管理
+securityDefinitions:
+  ApiKeyAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

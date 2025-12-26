@@ -1,0 +1,69 @@
+package entity
+
+import "admin-api/common/util"
+
+type SysRole struct {
+	ID          uint       `gorm:"column:id;comment:'主键';primaryKey;NOT NULL" json:"id"`
+	RoleName    string     `gorm:"column:role_name;varchar(64);comment:'角色名称';NOT NULL" json:"roleName"`
+	RoleKey     string     `gorm:"column:role_key;varchar(64);comment:'权限字符串';NOT NULL" json:"roleKey"`
+	Status      int        `gorm:"column:status;default:1;comment:'帐号启用状态：1->启用,2->禁用';NOT NULL" json:"status"`
+	Description string     `gorm:"column:description;varchar(500);comment:'描述'" json:"description"`
+	CreateTime  util.HTime `gorm:"column:create_time;comment:'创建时间'" json:"createTime"`
+}
+
+func (SysRole) TableName() string {
+	return "sys_role"
+}
+
+type AddSysRoleDto struct {
+	RoleName    string // 角色名称
+	RoleKey     string // 角色key
+	Status      int    // 状态：1->启用,2->禁用
+	Description string // 描述
+}
+type SysRoleIdDto struct {
+	Id uint `json:"id"` // ID
+}
+
+type UpdateSysRoleDto struct {
+	Id          uint
+	RoleName    string
+	RoleKey     string
+	Status      int
+	Description string
+}
+
+type UpdateSysRoleStatusDto struct {
+	Id     uint // ID
+	Status int  // 状态：1->启用,2->禁用
+}
+type IdVo struct {
+	Id int `json:"id"` // ID
+}
+
+type SysRoleVo struct {
+	Id       int    `json:"id"`       // ID
+	RoleName string `json:"roleName"` // 角色名称
+}
+
+type RoleMenu struct {
+	Id      uint   `json:"id" binding:"required"`
+	MenuIds []uint `json:"menuIds" binding:"required"`
+}
+
+// 分页查询请求参数
+type SysRolePageDto struct {
+	RoleName string `json:"roleName" form:"roleName"`
+	RoleKey  string `json:"roleKey" form:"roleKey"`
+	Status   int    `json:"status" form:"status"`
+	PageNum  int    `json:"pageNum" form:"pageNum"`
+	PageSize int    `json:"pageSize" form:"pageSize"`
+}
+
+// 分页查询返回结果
+type SysRolePageResult struct {
+	Total    int64     `json:"total"`
+	PageNum  int       `json:"pageNum"`
+	PageSize int       `json:"pageSize"`
+	List     []SysRole `json:"list"`
+}

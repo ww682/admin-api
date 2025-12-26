@@ -1,0 +1,28 @@
+server:
+  address: :2002
+  model: debug
+  #model: release
+
+db:
+  dialects: mysql
+  host: 127.0.0.1
+  port: 3306
+  db: admin-go-api
+  username: root
+  password: 12345678
+  charset: utf8
+  maxIdle: 50
+  maxOpen: 150
+
+redis:
+  address: 127.0.0.1:6379
+  password: ""
+
+imageSettings:
+  uploadPath: /uploads/images
+  imageHost: http://127.0.0.1:2000
+
+log:
+  path: ./log
+  name: sys
+  model: console
